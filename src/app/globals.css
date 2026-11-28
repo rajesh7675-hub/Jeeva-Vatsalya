@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #A22C2A;
+  --brand-primary-rgb: 162, 44, 42;
+  --brand-secondary: #21201E;
+  --brand-secondary-rgb: 33, 32, 30;
+  
+  --bg-porcelain: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #F8F6F2;
+  --bg-surface-muted: #F3EFE9;
+  
+  --border-subtle: rgba(33, 32, 30, 0.08);
+  --border-medium: rgba(33, 32, 30, 0.14);
+  --border-brand: rgba(162, 44, 42, 0.20);
+  
+  --text-primary: #1C1B19;
+  --text-secondary: #5C564E;
+  --text-tertiary: #8C8478;
+}
+
+.dark {
+  --bg-porcelain: #131211;
+  --bg-surface: #1C1B19;
+  --bg-surface-elevated: #242220;
+  --bg-surface-muted: #2A2825;
+  
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.12);
+  --border-brand: rgba(220, 109, 104, 0.3);
+  
+  --text-primary: #F7F5F2;
+  --text-secondary: #B5AFA6;
+  --text-tertiary: #7D776E;
+}
+
+body {
+  background-color: var(--bg-porcelain);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(33, 32, 30, 0.15);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(162, 44, 42, 0.4);
+}
+
+/* Subtle Organic Grid Background */
+.bg-subtle-pattern {
+  background-image: radial-gradient(rgba(33, 32, 30, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-subtle-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Glassmorphism & Translucent Panels with High Contrast Fallback */
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}
+
+.dark .glass-panel {
+  background-color: rgba(28, 27, 25, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-header {
+  background-color: rgba(250, 248, 245, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dark .glass-header {
+  background-color: rgba(19, 18, 17, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Subtle Shimmer for Skeletons */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer-active {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-active::after {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0.3) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 2s infinite;
+  content: '';
+}
